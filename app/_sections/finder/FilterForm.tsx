@@ -88,7 +88,7 @@ function CheckRow({
         name={name}
         value="1"
         defaultChecked={checked}
-        className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-input border-0 bg-transparent p-0"
+        className="peer absolute -top-px -left-px m-0 h-[calc(100%+2px)] w-[calc(100%+2px)] cursor-pointer appearance-none rounded-input border-0 bg-transparent p-0"
       />
       <span
         aria-hidden="true"
