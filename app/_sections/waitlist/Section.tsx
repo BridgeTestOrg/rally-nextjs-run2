@@ -39,7 +39,7 @@ export function WaitlistSection() {
       aria-labelledby="waitlist-heading"
     >
       <div className="container grid grid-cols-[minmax(0,1fr)_minmax(0,585px)] items-start gap-16 [@media(max-width:1024px)]:gap-10 [@media(max-width:768px)]:grid-cols-1 [@media(max-width:768px)]:gap-8">
-        <div className="min-w-0 pt-2.5 [@media(max-width:768px)]:pt-0">
+        <div className="min-w-0">
           <SectionHeading
             eyebrow={waitlist.eyebrow}
             heading={waitlist.heading}
