@@ -33,6 +33,7 @@ test.beforeEach(() => {
 const section = (page: Page) => page.locator('#waitlist')
 const emailInput = (page: Page) => section(page).getByLabel(w.fields.email)
 const submit = (page: Page) => section(page).locator('button[type="submit"]')
+const emailError = (page: Page) => page.locator('#waitlist-email-error')
 
 async function fill(page: Page, email: string, city = 'highlands-ranch', level = w.levels.mid) {
   await emailInput(page).fill(email)
@@ -69,7 +70,7 @@ for (const viewport of [
     const email = `shot-${viewport.name}@example.com`
     await fill(page, 'sam@')
     await submit(page).click()
-    await expect(section(page).getByText(w.errors.email)).toBeVisible()
+    await expect(emailError(page)).toBeVisible()
     await snap(page, `${viewport.name}-14-waitlist-error.png`)
 
     await fill(page, email)
@@ -90,7 +91,7 @@ test('a bad email shows the error under the field and keeps the input', async ({
   await fill(page, 'sam@')
   await submit(page).click()
 
-  const error = section(page).getByText(w.errors.email)
+  const error = emailError(page)
   await expect(error).toBeVisible()
   const input = emailInput(page)
   await expect(input).toHaveValue('sam@')
@@ -186,7 +187,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/')
     await emailInput(page).fill('sam@')
     await Promise.all([page.waitForLoadState('load'), submit(page).click()])
-    await expect(section(page).getByText(w.errors.email)).toBeVisible()
+    await expect(emailError(page)).toBeVisible()
     await expect(emailInput(page)).toHaveValue('sam@')
   })
 })
