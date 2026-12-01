@@ -37,6 +37,9 @@ const COMP_08: Expected = {
 const COMP_10: Expected = { count: '2 courts open tomorrow', names: ['Northridge Park', 'Redstone Park'] }
 
 async function expectResults(page: Page, expected: Expected) {
+  // The body streams in hidden and is swapped in for the skeleton; wait for
+  // the swap so later role queries (which skip hidden elements) see it.
+  await expect(body(page)).toBeVisible()
   await expect(live(page).locator('p').first()).toHaveText(expected.count)
   await expect.poll(() => names(page)).toEqual(expected.names)
 }
