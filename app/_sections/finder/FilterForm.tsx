@@ -48,7 +48,7 @@ function Segments<K extends string>({
         {keys.map((key) => (
           <label
             key={key}
-            className="relative flex min-h-[44px] min-w-0 flex-[1_0_auto] cursor-pointer items-center justify-center rounded-[8px] px-3 text-center text-sm font-semibold leading-tight text-ink hover:not-has-checked:bg-ground has-checked:bg-court has-checked:text-paper"
+            className="relative flex min-h-[44px] min-w-0 flex-[1_0_auto] cursor-pointer items-center justify-center rounded-[8px] px-2 text-center text-sm font-semibold leading-tight text-ink hover:not-has-checked:bg-ground has-checked:bg-court has-checked:text-paper"
           >
             {/*
               Only the checked radio covers its segment: it is the group's tab

@@ -24,7 +24,7 @@ export function CourtRow({ row }: { row: CourtRowData }) {
       data-court-id={row.id}
       data-closed={row.closed ? "true" : "false"}
       className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 rounded-card border p-4 ${
-        row.closed ? "border-line bg-badge-grey" : "border-line bg-paper"
+        row.closed ? "border-line bg-badge-grey/50" : "border-line bg-paper"
       }`}
     >
       <h3 className="m-0 min-w-0 font-display text-lg leading-snug font-bold break-words text-ink">

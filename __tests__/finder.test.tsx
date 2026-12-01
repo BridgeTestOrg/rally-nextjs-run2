@@ -166,7 +166,7 @@ describe('CourtRow', () => {
     expect(screen.getByText('Closed Saturday for resurfacing')).toBeDefined()
     const card = container.querySelector('li[data-court-id="memorial-park"]')
     expect(card?.getAttribute('data-closed')).toBe('true')
-    expect(card?.className).toContain('bg-badge-grey')
+    expect(card?.className).toContain('bg-badge-grey/50')
     expect(card?.querySelectorAll('li')).toHaveLength(0)
   })
 })
