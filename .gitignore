@@ -49,3 +49,6 @@ next-env.d.ts
 .bridge/install-state.json
 .bridge/bridge-permissions.json
 .claude/settings.local.json
+
+# local application database
+/data/rally.db*
