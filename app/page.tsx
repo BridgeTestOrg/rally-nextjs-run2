@@ -8,8 +8,9 @@ import { LiveSection } from "./_sections/live/Section";
 import { WaitlistSection } from "./_sections/waitlist/Section";
 
 /**
- * The Rally page. Synchronous: it awaits nothing and reads no request-time
- * value. The unresolved `searchParams` promise goes to the Finder only.
+ * The Rally page. Synchronous, and it reads no request-time value (clock,
+ * weather, database or search params). The unresolved `searchParams` promise
+ * goes to the Finder only.
  */
 export default function Page({ searchParams }: PageProps<"/">) {
   return (
