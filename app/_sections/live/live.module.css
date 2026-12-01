@@ -1,0 +1,283 @@
+/*
+ * Live conditions section (rally-brief/design/styles.md: Live card, Skeleton
+ * card, Notice, Motion). Tokens come from app/globals.css.
+ *
+ * The skeleton and the resolved cards share `.live-grid`, `.live-card` and
+ * `.live-status`, so their geometry cannot drift apart at any viewport (CLS
+ * < 0.1 on the swap).
+ *
+ * Global, `live-`-prefixed class names: next.config.ts routes every `*.css`
+ * file through the Tailwind Turbopack loader and re-emits it `as: "*.css"`, so
+ * this file is compiled as plain global CSS, not as a CSS module (an imported
+ * `styles` object would be empty). Components import it for its side effect
+ * and use these class names directly.
+ */
+
+/* ---------- Body and grid ---------- */
+
+.live-body {
+  margin-top: 28px;
+}
+
+/* Three equal cards above 1024px; one column at 1024px and below. */
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .live-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * The shared card box. `min-block-size` (never a fixed height) is sized for the
+ * longest standard-size content: one next-open line above 360px, two lines at
+ * 360px and below. Enlarged text grows the card instead of clipping it.
+ */
+.live-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-block-size: 236px;
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+}
+
+@media (max-width: 360px) {
+  .live-card {
+    min-block-size: 258px;
+  }
+}
+
+/* ---------- Card content ---------- */
+
+.live-city {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.live-local-time {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.live-badge-row {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 14px;
+}
+
+.live-divider {
+  margin: 12px 0 16px;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 110px));
+  margin: 0;
+}
+
+.live-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+}
+
+.live-stat-label {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.live-stat-value {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.live-next-open {
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-court-2);
+  overflow-wrap: anywhere;
+}
+
+.live-unavailable {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.live-unavailable-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* ---------- Status line (loading text and freshness stamp) ---------- */
+
+/*
+ * Same spacing and line box in the fallback and the resolved body. Two lines
+ * are reserved at 520px and below, where the longer stamp wording can wrap.
+ */
+.live-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-block-size: 22px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 520px) {
+  .live-status {
+    min-block-size: 44px;
+  }
+}
+
+/* Decorative "live" dot before a fresh stamp. */
+.live-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 6px 0;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px var(--color-badge-green);
+}
+
+/* ---------- Skeleton ---------- */
+
+.live-block {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eef1ec 0%, #f6f8f4 50%, #eef1ec 100%);
+  background-size: 200% 100%;
+  animation: live-shimmer 1.4s ease-in-out infinite;
+}
+
+.live-block-city {
+  width: 70%;
+  height: 20px;
+  margin-block: 3px;
+}
+
+.live-block-time {
+  width: 45%;
+  height: 14px;
+  margin-top: 6px;
+}
+
+.live-block-badge {
+  width: 84px;
+  height: 28px;
+  margin-top: 14px;
+  border-radius: 8px;
+}
+
+.live-block-value {
+  width: 70px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.live-block-label {
+  width: 50px;
+  height: 10px;
+  margin-top: 8px;
+}
+
+.live-block-next {
+  width: 85%;
+  height: 14px;
+  margin-top: 18px;
+}
+
+.live-skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 110px));
+}
+
+.live-skeleton-stats > span {
+  min-width: 0;
+}
+
+.live-skeleton-stats .live-block {
+  max-width: 100%;
+}
+
+@keyframes live-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-block {
+    animation: none;
+  }
+}
+
+/* ---------- All-unavailable notice ---------- */
+
+.live-notice {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 22px 22px 22px 22px;
+  border: 1px dashed #b5c0b8;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+}
+
+.live-notice-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.live-notice-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.live-notice-body {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}

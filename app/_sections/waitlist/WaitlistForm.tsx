@@ -36,7 +36,7 @@ const labelText = "mb-2 block text-[15px] font-semibold leading-snug text-ink";
  * outside that keyed subtree and are present from the first render.
  */
 export function WaitlistForm() {
-  const [state, formAction, pending] = useActionState(joinWaitlist, IDLE);
+  const [state, formAction, pending] = useActionState(joinWaitlist, IDLE, "/waitlist");
   const w = content.waitlist;
 
   // Advance the form key in the same render that receives a new state.
