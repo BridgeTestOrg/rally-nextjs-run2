@@ -3,7 +3,7 @@ import { now } from "@/lib/clock";
 import { getConditions, type ConditionsEntry } from "@/lib/conditions";
 import { LiveCard } from "./LiveCard";
 import { Notice } from "./Notice";
-import styles from "./live.module.css";
+import "./live.module.css";
 import { stampText } from "./stamp";
 
 /**
@@ -33,7 +33,7 @@ export async function LiveCards() {
   return (
     <div aria-busy="false" data-live-resolved="">
       {anyAvailable ? (
-        <div className={styles.grid}>
+        <div className="live-grid">
           {entries.map((entry) => (
             <LiveCard key={`${entry.state}-${entry.available}`} entry={entry} instant={instant} />
           ))}
@@ -41,8 +41,8 @@ export async function LiveCards() {
       ) : (
         <Notice />
       )}
-      <p className={styles.status}>
-        {anyAvailable ? <span className={styles.dot} aria-hidden="true" /> : null}
+      <p className="live-status">
+        {anyAvailable ? <span className="live-dot" aria-hidden="true" /> : null}
         <span>{stamp}</span>
       </p>
     </div>

@@ -1,4 +1,4 @@
-import styles from "./live.module.css";
+import "./live.module.css";
 
 const CITIES = ["CO", "CA", "NJ"] as const;
 const STATS = ["temp", "wind", "rain"] as const;
@@ -10,22 +10,22 @@ const STATS = ["temp", "wind", "rain"] as const;
  */
 export function LiveSkeleton() {
   return (
-    <div className={styles.grid} aria-busy="true" data-live-skeleton="">
+    <div className="live-grid" aria-busy="true" data-live-skeleton="">
       {CITIES.map((city) => (
-        <div key={city} className={styles.card} aria-hidden="true">
-          <span className={`${styles.block} ${styles.blockCity}`} data-shimmer="" />
-          <span className={`${styles.block} ${styles.blockTime}`} />
-          <span className={`${styles.block} ${styles.blockBadge}`} />
-          <hr className={styles.divider} />
-          <span className={styles.skeletonStats}>
+        <div key={city} className="live-card" aria-hidden="true">
+          <span className="live-block live-block-city" data-shimmer="" />
+          <span className="live-block live-block-time" />
+          <span className="live-block live-block-badge" />
+          <hr className="live-divider" />
+          <span className="live-skeleton-stats">
             {STATS.map((stat) => (
               <span key={stat}>
-                <span className={`${styles.block} ${styles.blockValue}`} />
-                <span className={`${styles.block} ${styles.blockLabel}`} />
+                <span className="live-block live-block-value" />
+                <span className="live-block live-block-label" />
               </span>
             ))}
           </span>
-          <span className={`${styles.block} ${styles.blockNext}`} />
+          <span className="live-block live-block-next" />
         </div>
       ))}
     </div>

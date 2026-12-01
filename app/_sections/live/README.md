@@ -42,9 +42,13 @@ by less than 0.1, and loading must be announced and respect reduced motion.
     ("just now" at 0 min), else the newest `checkedAt` ("last checked N min
     ago"); ages are floored and clamped at 0, and an empty list counts as
     checked at the instant.
-- **`live.module.css`** holds the shared `.grid` (three columns above 1024px,
-  one at and below), the shared `.card` box with a `min-block-size` used by
-  both the skeleton and the real cards, the shared `.status` line box, the
+- **`live.module.css`** — compiled as plain global CSS, because
+  `next.config.ts` routes every `*.css` file through the Tailwind Turbopack
+  loader and re-emits it as `*.css` (so CSS-module scoping does not apply).
+  Components import it for its side effect and use `live-`-prefixed class
+  names. It holds the shared `.live-grid` (three columns above 1024px,
+  one at and below), the shared `.live-card` box with a `min-block-size` used by
+  both the skeleton and the real cards, the shared `.live-status` line box, the
   1.4 s shimmer (`animation: none` under `prefers-reduced-motion`) and the
   dashed notice.
 - **`conditions-unavailable.svg`** is a byte-for-byte copy of

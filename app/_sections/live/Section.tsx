@@ -3,7 +3,7 @@ import { SectionHeading } from "@/app/_components/SectionHeading";
 import { content } from "@/lib/content";
 import { LiveCards } from "./LiveCards";
 import { LiveSkeleton } from "./LiveSkeleton";
-import styles from "./live.module.css";
+import "./live.module.css";
 
 /**
  * Live conditions (`#live`). Synchronous: the eyebrow and heading are part of
@@ -17,12 +17,12 @@ export function LiveSection() {
     <section id="live" className="section band-ground" aria-labelledby="live-heading">
       <div className="container">
         <SectionHeading eyebrow={live.eyebrow} heading={live.heading} id="live-heading" />
-        <div className={styles.body} aria-live="polite">
+        <div className="live-body" aria-live="polite">
           <Suspense
             fallback={
               <>
                 <LiveSkeleton />
-                <p className={styles.status}>
+                <p className="live-status">
                   <span>{live.stampLoading}</span>
                 </p>
               </>

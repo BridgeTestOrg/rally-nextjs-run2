@@ -2,7 +2,7 @@ import { Badge } from "@/app/_components/Badge";
 import type { ConditionsEntry, Verdict } from "@/lib/conditions";
 import { content, fill } from "@/lib/content";
 import { time } from "@/lib/format";
-import styles from "./live.module.css";
+import "./live.module.css";
 import { nextOpenText } from "./stamp";
 
 type LiveCardProps = {
@@ -30,16 +30,16 @@ export function LiveCard({ entry, instant }: LiveCardProps) {
   if (entry.nextOpen === null) {
     // No open slot in the next week: only the no-slot wording.
     body = (
-      <p className={styles.nextOpen}>
+      <p className="live-next-open">
         {nextOpenText(entry.nextOpen, entry.timeZone, instant)}
       </p>
     );
   } else if (!entry.available || entry.verdict === null) {
     body = (
       <>
-        <hr className={styles.divider} />
-        <p className={styles.unavailable}>{fill(live.cityUnavailable, { city: entry.city })}</p>
-        <p className={styles.unavailableNote}>{live.cityUnavailableNote}</p>
+        <hr className="live-divider" />
+        <p className="live-unavailable">{fill(live.cityUnavailable, { city: entry.city })}</p>
+        <p className="live-unavailable-note">{live.cityUnavailableNote}</p>
       </>
     );
   } else {
@@ -51,19 +51,19 @@ export function LiveCard({ entry, instant }: LiveCardProps) {
     ] as const;
     body = (
       <>
-        <div className={styles.badgeRow}>
+        <div className="live-badge-row">
           <Badge variant={entry.verdict}>{live.verdicts[verdictKey[entry.verdict]]}</Badge>
         </div>
-        <hr className={styles.divider} />
-        <dl className={styles.stats}>
+        <hr className="live-divider" />
+        <dl className="live-stats">
           {stats.map(({ key, value }) => (
-            <div key={key} className={styles.stat}>
-              <dt className={styles.statLabel}>{live.labels[key]}</dt>
-              <dd className={styles.statValue}>{value}</dd>
+            <div key={key} className="live-stat">
+              <dt className="live-stat-label">{live.labels[key]}</dt>
+              <dd className="live-stat-value">{value}</dd>
             </div>
           ))}
         </dl>
-        <p className={styles.nextOpen}>
+        <p className="live-next-open">
           {nextOpenText(entry.nextOpen, entry.timeZone, instant)}
         </p>
       </>
@@ -71,9 +71,9 @@ export function LiveCard({ entry, instant }: LiveCardProps) {
   }
 
   return (
-    <article className={styles.card} data-city={entry.state} data-available={entry.available}>
-      <h3 className={styles.city}>{city}</h3>
-      <p className={styles.localTime}>
+    <article className="live-card" data-city={entry.state} data-available={entry.available}>
+      <h3 className="live-city">{city}</h3>
+      <p className="live-local-time">
         {fill(live.localTime, { time: time(instant, entry.timeZone) })}
       </p>
       {body}

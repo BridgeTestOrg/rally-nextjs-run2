@@ -2,25 +2,32 @@
  * Live conditions section (rally-brief/design/styles.md: Live card, Skeleton
  * card, Notice, Motion). Tokens come from app/globals.css.
  *
- * The skeleton and the resolved cards share `.grid`, `.card` and `.status`, so
- * their geometry cannot drift apart at any viewport (CLS < 0.1 on the swap).
+ * The skeleton and the resolved cards share `.live-grid`, `.live-card` and
+ * `.live-status`, so their geometry cannot drift apart at any viewport (CLS
+ * < 0.1 on the swap).
+ *
+ * Global, `live-`-prefixed class names: next.config.ts routes every `*.css`
+ * file through the Tailwind Turbopack loader and re-emits it `as: "*.css"`, so
+ * this file is compiled as plain global CSS, not as a CSS module (an imported
+ * `styles` object would be empty). Components import it for its side effect
+ * and use these class names directly.
  */
 
 /* ---------- Body and grid ---------- */
 
-.body {
+.live-body {
   margin-top: 28px;
 }
 
 /* Three equal cards above 1024px; one column at 1024px and below. */
-.grid {
+.live-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 @media (max-width: 1024px) {
-  .grid {
+  .live-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -30,7 +37,7 @@
  * longest standard-size content: one next-open line above 360px, two lines at
  * 360px and below. Enlarged text grows the card instead of clipping it.
  */
-.card {
+.live-card {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -43,14 +50,14 @@
 }
 
 @media (max-width: 360px) {
-  .card {
+  .live-card {
     min-block-size: 258px;
   }
 }
 
 /* ---------- Card content ---------- */
 
-.city {
+.live-city {
   margin: 0;
   font-family: var(--font-display);
   font-size: 20px;
@@ -60,46 +67,46 @@
   overflow-wrap: anywhere;
 }
 
-.localTime {
+.live-local-time {
   margin: 2px 0 0;
   font-size: 14px;
   line-height: 1.4;
   color: var(--color-muted);
 }
 
-.badgeRow {
+.live-badge-row {
   display: flex;
   align-items: center;
   min-height: 28px;
   margin-top: 14px;
 }
 
-.divider {
+.live-divider {
   margin: 12px 0 16px;
   border: 0;
   border-top: 1px solid var(--color-line);
 }
 
-.stats {
+.live-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 110px));
   margin: 0;
 }
 
-.stat {
+.live-stat {
   display: flex;
   flex-direction: column-reverse;
   min-width: 0;
 }
 
-.statLabel {
+.live-stat-label {
   margin-top: 4px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--color-muted);
 }
 
-.statValue {
+.live-stat-value {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
@@ -107,7 +114,7 @@
   color: var(--color-ink);
 }
 
-.nextOpen {
+.live-next-open {
   margin: 14px 0 0;
   font-size: 14px;
   font-weight: 700;
@@ -116,7 +123,7 @@
   overflow-wrap: anywhere;
 }
 
-.unavailable {
+.live-unavailable {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
@@ -124,7 +131,7 @@
   color: var(--color-muted);
 }
 
-.unavailableNote {
+.live-unavailable-note {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
@@ -137,7 +144,7 @@
  * Same spacing and line box in the fallback and the resolved body. Two lines
  * are reserved at 520px and below, where the longer stamp wording can wrap.
  */
-.status {
+.live-status {
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -149,13 +156,13 @@
 }
 
 @media (max-width: 520px) {
-  .status {
+  .live-status {
     min-block-size: 44px;
   }
 }
 
 /* Decorative "live" dot before a fresh stamp. */
-.dot {
+.live-dot {
   flex: none;
   width: 10px;
   height: 10px;
@@ -167,7 +174,7 @@
 
 /* ---------- Skeleton ---------- */
 
-.block {
+.live-block {
   display: block;
   border-radius: 8px;
   background: linear-gradient(90deg, #eef1ec 0%, #f6f8f4 50%, #eef1ec 100%);
@@ -175,53 +182,53 @@
   animation: live-shimmer 1.4s ease-in-out infinite;
 }
 
-.blockCity {
+.live-block-city {
   width: 70%;
   height: 20px;
   margin-block: 3px;
 }
 
-.blockTime {
+.live-block-time {
   width: 45%;
   height: 14px;
   margin-top: 6px;
 }
 
-.blockBadge {
+.live-block-badge {
   width: 84px;
   height: 28px;
   margin-top: 14px;
   border-radius: 8px;
 }
 
-.blockValue {
+.live-block-value {
   width: 70px;
   height: 18px;
   margin-top: 2px;
 }
 
-.blockLabel {
+.live-block-label {
   width: 50px;
   height: 10px;
   margin-top: 8px;
 }
 
-.blockNext {
+.live-block-next {
   width: 85%;
   height: 14px;
   margin-top: 18px;
 }
 
-.skeletonStats {
+.live-skeleton-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 110px));
 }
 
-.skeletonStats > span {
+.live-skeleton-stats > span {
   min-width: 0;
 }
 
-.skeletonStats .block {
+.live-skeleton-stats .live-block {
   max-width: 100%;
 }
 
@@ -235,14 +242,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .block {
+  .live-block {
     animation: none;
   }
 }
 
 /* ---------- All-unavailable notice ---------- */
 
-.notice {
+.live-notice {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
@@ -254,13 +261,13 @@
   background: var(--color-paper);
 }
 
-.noticeIcon {
+.live-notice-icon {
   display: block;
   width: 28px;
   height: 28px;
 }
 
-.noticeTitle {
+.live-notice-title {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
@@ -268,7 +275,7 @@
   color: var(--color-ink);
 }
 
-.noticeBody {
+.live-notice-body {
   margin: 2px 0 0;
   font-size: 15px;
   line-height: 1.6;

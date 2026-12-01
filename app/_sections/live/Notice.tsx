@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { content } from "@/lib/content";
 import icon from "./conditions-unavailable.svg";
-import styles from "./live.module.css";
+import "./live.module.css";
 
 /**
  * The single notice shown when no city has conditions (comp 07). It is a
@@ -11,11 +11,11 @@ import styles from "./live.module.css";
 export function Notice() {
   const { live } = content;
   return (
-    <div className={styles.notice} data-live-notice="">
-      <Image src={icon} alt="" width={28} height={28} className={styles.noticeIcon} />
+    <div className="live-notice" data-live-notice="">
+      <Image src={icon} alt="" width={28} height={28} className="live-notice-icon" />
       <div>
-        <p className={styles.noticeTitle}>{live.allUnavailableTitle}</p>
-        <p className={styles.noticeBody}>{live.allUnavailableBody}</p>
+        <p className="live-notice-title">{live.allUnavailableTitle}</p>
+        <p className="live-notice-body">{live.allUnavailableBody}</p>
       </div>
     </div>
   );
